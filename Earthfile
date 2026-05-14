@@ -224,6 +224,7 @@ rebuild-genesis-state:
         COPY res/dev/cnight-config.json /genesis-config/cnight-config.json
         COPY res/dev/ics-config.json /genesis-config/ics-config.json
         COPY res/dev/reserve-config.json /genesis-config/reserve-config.json
+        COPY res/dev/undeployed-genesis-seeds.json /secrets/genesis-seeds.json
     ELSE
         COPY res/${NETWORK}/ledger-parameters-config.json /genesis-config/ledger-parameters-config.json
         COPY res/${NETWORK}/cnight-config.json /genesis-config/cnight-config.json
@@ -232,17 +233,7 @@ rebuild-genesis-state:
         COPY res/${NETWORK}/cardano-tip.json /genesis-config/cardano-tip.json
     END
 
-    # wallet-seed-3 is the wallet Lace uses for testing.
-    # It is derived from the 24 word mnemonic: abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon diesel
-    RUN if [ "${NETWORK}" = "undeployed" ]; then \
-            mkdir -p /secrets/; \
-            echo '{ \
-                "wallet-seed-0": "0000000000000000000000000000000000000000000000000000000000000001", \
-                "wallet-seed-1": "0000000000000000000000000000000000000000000000000000000000000002", \
-                "wallet-seed-2": "0000000000000000000000000000000000000000000000000000000000000003", \
-                "wallet-seed-3": "a51c86de32d0791f7cffc3bdff1abd9bb54987f0ed5effc30c936dddbb9afd9d530c8db445e4f2d3ea42a321b260e022aadf05987c9a67ec7b6b6ca1d0593ec9" \
-            }' > /secrets/genesis-seeds.json; \
-        fi
+    # Undeployed faucet seeds: res/dev/undeployed-genesis-seeds.json (wallet-seed-3 is Lace test key).
 
     RUN mkdir -p /res/genesis
     # Generate genesis with or without faucet wallet funding

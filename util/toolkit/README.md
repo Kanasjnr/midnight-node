@@ -710,18 +710,19 @@ The command will:
 $ midnight-node-toolkit show-wallet
 >   --src-file ../../res/genesis/genesis_block_undeployed.mn
 >   --seed 0000000000000000000000000000000000000000000000000000000000000001
+[..]
 {
   "coins": {
 ...
   },
   "utxos": [
     {
-      "id": "01c5ad3ff58d687dfe27fc779726188adfe777de5efa8f938a014d7fd7045c59#0",
-      "initial_nonce": "f5e761a22c22f362f1e62435c303c3f6210d93cde80f4ada80465002a172ecc9",
+      "id": "36084175b361ea482257ce483abda30dcfd08b162c210e0465eaf70832e1e9da#0",
+      "initial_nonce": "0139af27b7d2ac812b89a732219cfe8e1d718b6bae78df7f191cfc4ad22d5c1f",
       "value": 50000000000000,
       "user_address": "bc610dd07c52f59012a88c2f9f1c5f34cbacc75b868202975d6f19beaf37284b",
       "token_type": "0000000000000000000000000000000000000000000000000000000000000000",
-      "intent_hash": "01c5ad3ff58d687dfe27fc779726188adfe777de5efa8f938a014d7fd7045c59",
+      "intent_hash": "36084175b361ea482257ce483abda30dcfd08b162c210e0465eaf70832e1e9da",
       "output_number": 0
     },
 ...
@@ -730,10 +731,10 @@ $ midnight-node-toolkit show-wallet
     {
       "initial_value": 0,
       "dust_public": "73ff4aaccbb878703e922c8ab5da32a349ca7b5a6e0a2b0950ac68c6a3e273471a",
-      "nonce": "73171d7cd802d682ff676a912f381f40169764f3c1c9c5f08714ae47539ed6ef1c",
+      "nonce": "7381cf5efd39a5f5d9d3fd921e08cdb4d012c4416f240dcaba02fee7017d2ff06c",
       "seq": 0,
       "ctime": 1754395200,
-      "backing_night": "47efc37cb1f6e9840820529e664a26ef73faae932466aaf94cb523c2df577051",
+      "backing_night": "952b112d0ae662f00ea8f59f1b840da7b9f3bee655ab1aaf7ded27811d184f50",
       "mt_index": 3
     },
 ...
@@ -752,6 +753,7 @@ Prints the total Dust Balance, including a breakdown of the source of Dust per D
 $ midnight-node-toolkit dust-balance
 >   --src-file ../../res/genesis/genesis_block_undeployed.mn
 >   --seed 0000000000000000000000000000000000000000000000000000000000000001
+[..]
 {
   "generation_infos": [
 ...
